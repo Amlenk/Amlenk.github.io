@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aman Lenka Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a data scientist, with a forecast chart in the opening screen, project case studies with measured results, an interactive survival-curve explainer and a step-by-step evaluation method. It reads like a clean product label in white, emerald and pale pink blocks. Also called a developer portfolio, personal homepage or CV site.">
+<meta name="description" content="Aman Lenka, data scientist in Gurgaon, India. End-to-end machine learning: forecasting, survival analysis, clinical risk models and RAG, built and evaluated honestly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work-meets-personal: precise, calm, confident; a recruiter reads it in 30 seconds
+   IDEA a pharmacy label / spec box: the page is cut into flat rectangles that state what is inside and what it does
+   PICTURE a live-looking forecast chart (actual vs persistence vs model, with an uncertainty band) in the emerald block
+   COLOUR white ground, black ink, emerald #00a86b block, pale pink #ffd6e0 block; night #04140d
+   TYPE Schibsted Grotesk 800 for display, Schibsted Grotesk for text
+   LAYOUT laptop: name and pitch across the top, chart full width below with figures in a ruled row; phone: stack name, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ee);--mute:light-dark(#4a524e,#a7bdb3);--em:light-dark(#00a86b,#00b875);--emk:light-dark(#00774c,#5fe0ad);--pink:light-dark(#ffd6e0,#3b2129);--pinkink:light-dark(#3b0d1a,#ffd6e0);--rule:light-dark(#0b0b0b,#2b4a3d);--card:light-dark(#f4fbf7,#0a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--em);border-color:var(--em);color:#04140d}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule);padding-block:10px}
+.nav .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:6px 20px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;padding:10px 0}
+.links a:hover{color:var(--emk)}
+@media(max-width:600px){.nav{position:static}.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+</style>
+<header class="nav band" style="padding-block:10px">
+  <div class="wrap">
+    <a class="logo" href="#top">Aman Lenka</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a><a href="#method">Method</a><a href="#survival">Explainer</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn solid" href="https://amlenk.github.io/resume/">Resume</a>
+  </div>
+</header>
+
+<style>
+.hero{padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800}
+.pitch{font-size:clamp(18px,1.8vw,21px);max-width:34em;color:var(--ink)}
+.avail{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tag{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--pink);color:var(--pinkink);font-weight:500;font-size:15px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--em);box-shadow:0 0 0 0 var(--em);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--em) 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.chartbox{margin-top:clamp(28px,4vw,48px);background:var(--em);color:#04140d;padding:clamp(18px,2.5vw,28px) max(5vw,16px) 0}
+.chartbox .wrap{display:block}
+.chead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
+.chead h2{font-size:clamp(22px,2.4vw,30px)}
+.legend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#fc{min-height:clamp(260px,32vw,360px);margin-top:12px}
+#fc text{font:14px "Schibsted Grotesk",system-ui,sans-serif;fill:#04140d;paint-order:stroke;stroke:var(--em);stroke-width:4px}
+.note{font-size:13px;opacity:.85;padding:8px 0 14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.figs div{padding:18px;border-right:2px solid var(--rule)}
+.figs div:first-child{padding-left:0}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:15px;color:var(--mute)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs div{border-right:0;border-bottom:1px solid var(--rule);padding-left:0}.figs div:last-child{border-bottom:0}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Data scientist. Models that ship, numbers that hold up.</h1>
+    </div>
+    <div>
+      <p class="pitch">I'm Aman, a data scientist in Gurgaon with an MSc in Data Analytics from NCI Dublin. I build machine learning systems end to end, from the data pipeline to the deployed API, and I evaluate them against baselines I commit before the model exists.</p>
+      <div class="avail">
+        <span class="tag"><span class="dot"></span>Open to full-time Data Scientist roles in India</span>
+        <span class="tag">On-site, hybrid or remote</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="chartbox" aria-label="Dublin Bikes forecast chart">
+  <div class="wrap">
+    <div class="chead">
+      <h2>Dublin Bikes: one hour ahead, 22.5% less error than persistence</h2>
+      <div class="legend"><span><i style="background:#04140d"></i>Bikes available</span><span><i style="background:#ffffff"></i>Model forecast</span><span><i style="background:#ffd6e0"></i>Persistence baseline</span></div>
+    </div>
+    <div class="fig" id="fc"><svg id="fcs" role="img" aria-label="Line chart comparing actual bike availability, a model forecast and a persistence baseline over one day"></svg></div>
+    <p class="note">Illustrative day drawn to show the shape of the problem. Measured result on a two-week held-out window: MAE 1.62 for the model against 2.08 for persistence.</p>
+  </div>
+</div>
+<section class="band" style="padding-block:0">
+  <div class="wrap figs">
+    <div><b>−22.5%</b><span>forecast error vs baseline, Dublin Bikes</span></div>
+    <div><b>30 / 30</b><span>unattended pipeline runs succeeded</span></div>
+    <div><b>0.86</b><span>ROC-AUC, churn model on 10,000 bank customers</span></div>
+    <div><b>0.66</b><span>ROC-AUC on 25,000 patient records</span></div>
+  </div>
+</section>
+
+<style>
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.sechead p{color:var(--mute);font-size:17px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--rule)}
+.proj{padding:clamp(20px,2.4vw,30px);border-right:2px solid var(--rule);border-bottom:2px solid var(--rule);display:flex;flex-direction:column;gap:14px}
+.proj:nth-child(2n){border-right:0}
+.proj:nth-last-child(-n+2){border-bottom:0}
+.proj.lead{background:var(--pink);color:var(--pinkink)}
+.kind{font-size:14px;font-weight:500;color:var(--mute)}
+.proj.lead .kind{color:inherit;opacity:.8}
+.result{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.result b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.proj dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:15.5px}
+.proj dt{font-weight:700}
+.proj dd{margin:0}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stack span{font-size:13.5px;padding:3px 10px;border:1.5px solid currentColor;border-radius:999px;opacity:.85}
+.plinks{display:flex;gap:10px;flex-wrap:wrap}
+.plinks .btn{min-height:40px;font-size:15px}
+.more{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px}
+.more a{display:block;padding:16px 18px;background:var(--card);text-decoration:none;border-radius:4px}
+.more a:hover{outline:2px solid var(--em)}
+.more b{display:block}
+.more span{font-size:14.5px;color:var(--mute)}
+@media(max-width:820px){.sechead{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}.proj{border-right:0!important;border-bottom:2px solid var(--rule)!important}.proj:last-child{border-bottom:0!important}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Selected work</h2>
+      <p>Each project has a stated problem, a measured result and code you can read. Four of them are running live right now.</p>
+    </div>
+    <div class="projects" id="projects"></div>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+<style>
+.method{background:var(--ink);color:var(--bg)}
+.method .sechead p{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:4px;background:var(--em)}
+.route li{position:relative;padding-right:18px}
+.stop{width:46px;height:46px;border-radius:50%;background:var(--em);color:#04140d;display:grid;place-items:center;font-weight:800;font-size:18px;border:4px solid var(--ink);position:relative}
+.route h3{margin:16px 0 8px;font-size:19px}
+.route p{font-size:15.5px;color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.route code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:color-mix(in srgb,var(--em) 25%,transparent);padding:1px 5px;border-radius:3px}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:22px}.route::before{left:21px;right:auto;width:4px;top:22px;bottom:22px;height:auto}.route li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 18px}.route h3{margin:8px 0 4px}.route li>div{grid-column:2}}
+</style>
+<section class="band method" id="method">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>How I keep a model honest</h2>
+      <p>The Dublin Bikes service was built in phases, and a phase only closed when an outside system confirmed the result. This is the route every change has to travel.</p>
+    </div>
+    <ol class="route">
+      <li><span class="stop">1</span><div><h3>Commit the baseline first</h3><p>A persistence forecast scored <code>MAE 2.0843</code> and went into Git before any model code existed. It can't be edited later.</p></div></li>
+      <li><span class="stop">2</span><div><h3>Reproduce it, then beat it</h3><p>The training script had to match that number within 0.01 on its own harness, then come in strictly lower: <code>1.6150</code>.</p></div></li>
+      <li><span class="stop">3</span><div><h3>Pin a golden prediction</h3><p>One known input and its expected output were committed before the API was written.</p></div></li>
+      <li><span class="stop">4</span><div><h3>Prove train equals serve</h3><p>The deployed <code>/predict</code> endpoint returned the golden value <code>17.9037</code> exactly.</p></div></li>
+      <li><span class="stop">5</span><div><h3>Let it run unattended</h3><p>30 of 30 scheduled ingestion runs succeeded over a 12-hour hands-off window, checked in GitHub's own run history.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.surv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px 48px;align-items:start}
+.surv .copy p{margin-top:14px;color:var(--mute);font-size:16.5px}
+.ctrl{margin-top:22px;padding:18px;background:var(--pink);color:var(--pinkink);border-radius:4px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:700;gap:12px}
+.ctrl output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--em);margin:6px 0 0}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.readout b{display:block;font-size:30px;font-weight:800;line-height:1.1;white-space:nowrap}
+.readout span{font-size:14px}
+#sv{min-height:360px;background:var(--card);border-radius:4px}
+#sv text{font:14px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.small{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.surv .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band surv" id="survival">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Survival analysis, in one slider</h2>
+      <p>ChronosFail doesn't predict one failure date. It predicts a whole curve: the chance a machine is still running at every future point. A Cox-style model shifts that curve with a risk score, so a riskier machine's curve drops faster.</p>
+      <div class="ctrl">
+        <label for="risk">Machine risk score <output id="riskv">0.0</output></label>
+        <input id="risk" type="range" min="-2" max="2" step="0.1" value="0.8">
+        <div class="readout">
+          <div><b id="med">–</b><span>median cycles to failure</span></div>
+          <div><b id="p150">–</b><span>chance it survives 150 cycles</span></div>
+        </div>
+      </div>
+      <p class="small">A toy model with made-up parameters to show the idea, not ChronosFail's trained weights.</p>
+    </div>
+    <div class="fig" id="sv"><svg id="svs" role="img" aria-label="Survival curves for an average machine and the selected machine"></svg></div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px}
+.about .copy p{margin-top:14px;font-size:17px}
+.tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--em)}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;padding:12px 0 12px 18px;border-bottom:1px solid color-mix(in srgb,var(--rule) 25%,transparent)}
+.tl li:last-child{border-bottom:0}
+.tl .yr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl small{display:block;color:var(--mute);font-size:14.5px}
+.skills{margin-top:22px;display:grid;gap:10px}
+.skills div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;font-size:15.5px}
+.skills b{font-weight:700}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tl li,.skills div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="copy">
+      <h2>About</h2>
+      <p>I started in electronics engineering at VIT, where my first real project was a low-cost vein-visualisation device that took 2nd place among 200+ proposals and won a ₹1,00,000 research grant. That pulled me from hardware toward data.</p>
+      <p>My master's in mechatronics at Melbourne ended early for family reasons. I spent the next year rebuilding my skills, then completed an MSc in Data Analytics in Dublin. I'm now a Data Science Intern at Unified Mentor, looking for my first full-time role.</p>
+      <div class="skills">
+        <div><b>Modelling</b><span>LightGBM, scikit-learn, PyTorch, Keras, DeepSurv, PyMC</span></div>
+        <div><b>Statistics</b><span>Regression, hypothesis testing, Bayesian inference, SHAP, calibration</span></div>
+        <div><b>Production</b><span>Python, SQL, FastAPI, Docker, PostgreSQL, GitHub Actions, AWS</span></div>
+        <div><b>GenAI</b><span>RAG, Claude API, Amazon Bedrock, Hugging Face, LLM evaluation</span></div>
+        <div><b>Reporting</b><span>Tableau, Power BI, Streamlit</span></div>
+      </div>
+    </div>
+    <ol class="tl">
+      <li><span class="yr">Dec 2026 –</span><span>Data Science Intern, Unified Mentor<small>Churn modelling for retail banking; shipping optimisation for a US distributor</small></span></li>
+      <li><span class="yr">2024 – 2025</span><span>MSc Data Analytics, National College of Ireland<small>Thesis: 30-day hospital readmission risk with Keras, Optuna and SHAP</small></span></li>
+      <li><span class="yr">2022 – 2023</span><span>Upskilling year<small>Statistics, Python and ML foundations ahead of the MSc</small></span></li>
+      <li><span class="yr">2020 – 2022</span><span>M.Eng Mechatronics, University of Melbourne<small>Discontinued due to family circumstances</small></span></li>
+      <li><span class="yr">2018 – 2019</span><span>Lead Project Researcher, VIT-TBI<small>VeinXplore: Raspberry Pi and near-infrared imaging, validated at Aravind Eye Hospital</small></span></li>
+      <li><span class="yr">2018</span><span>Research and data internships<small>Alfaleus Technology (corneal imaging) and Bharti Airtel (network telemetry)</small></span></li>
+      <li><span class="yr">2015 – 2019</span><span>B.Tech Electronics &amp; Communication, VIT Vellore</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--em);color:#04140d}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.contact p{margin-top:12px;font-size:18px}
+.clist{display:grid;gap:10px}
+.clist a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 18px;background:#ffffff;color:#04140d;text-decoration:none;font-weight:700;border:2px solid #04140d;border-radius:4px}
+.clist a span{font-weight:400;overflow-wrap:anywhere;text-align:right}
+.clist a:hover{background:#ffd6e0}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Hiring for a data scientist?</h2>
+      <p>I reply within a day. The fastest way to reach me is email.</p>
+    </div>
+    <div class="clist">
+      <a href="mailto:amanlenka97@gmail.com">Email <span>amanlenka97@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/amanlenka">LinkedIn <span>in/amanlenka</span></a>
+      <a href="https://github.com/Amlenk">GitHub <span>Amlenk</span></a>
+      <a href="https://amlenk.github.io/resume/">Resume <span>View or download</span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Aman Lenka · Gurgaon, India</span><span>Built by hand, hosted on GitHub Pages</span></div></footer>
+
+<script>
+{
+const P=[
+ {lead:1,title:"Dublin Bikes: live forecasting service",kind:"Independent · 2026 · in production",big:"−22.5%",bigl:"MAE vs persistence (1.62 vs 2.08)",
+  problem:"Predict how many bikes a Dublin station will have in one hour, live, without anyone babysitting the pipeline.",
+  approach:"Gradient-boosting model forecasting one station (Mount Street Lower) from 10-minute snapshots; Dockerised FastAPI on Render; GitHub Actions ingests all 114 stations every 30 minutes into Neon Postgres, plus a 1.88M-row historical backfill. 34 tests run in CI.",
+  lesson:"GitHub's own cron left two-hour gaps, so I moved the trigger to an external pinger and documented why.",
+  stack:["Python","scikit-learn","FastAPI","Docker","PostgreSQL","GitHub Actions","pytest"],
+  links:[["Live demo","https://dublin-bikes-forecast.onrender.com"],["Code","https://github.com/Amlenk/dublin-bikes-forecast"]]},
+ {title:"30-day hospital readmission risk",kind:"MSc thesis · NCI Dublin · 2024–2025 · live",big:"0.66",bigl:"out-of-fold ROC-AUC, 25,000 patients",
+  problem:"Flag patients likely to return within 30 days, in a domain where published models typically score 0.60 to 0.70.",
+  approach:"13 engineered clinical features such as a comorbidity index and medication intensity; a Keras 3 network tuned over 50 Optuna trials under stratified 5-fold CV, ahead of logistic regression, random forest and XGBoost baselines; per-patient SHAP explanations.",
+  lesson:"The Streamlit triage tool imports the training preprocessing directly and checks saved artefacts against it at startup, so serving cannot drift from training.",
+  stack:["Keras 3","PyTorch backend","Optuna","SHAP","Streamlit"],
+  links:[["Live demo","https://readmission-risk-aman.streamlit.app/"],["Code","https://github.com/Amlenk/clinical-readmission-predictor"]]},
+ {title:"Retail-banking churn and segmentation",kind:"Unified Mentor internship · 2026 · live",big:"0.86",bigl:"out-of-fold ROC-AUC, 10,000 customers",
+  problem:"Find which customer segments are most likely to leave a European bank, and which are worth a retention offer. German customers churn at 32%, about double France and Spain.",
+  approach:"Segmentation and statistical tests, then LightGBM with isotonic calibration fitted inside each of 5 CV folds: 0.70 PR-AUC against a 0.20 base rate. SHAP drivers and ROI-based targeting thresholds in a 5-tab dashboard.",
+  lesson:"All reported metrics use out-of-fold probabilities, so the dashboard never grades a model on data it saw.",
+  stack:["LightGBM","SHAP","Calibration","Streamlit","pytest"],
+  links:[["Live demo","https://european-banking-churn-analytics-4cqckjnpxsxjgsoedfumfp.streamlit.app/"],["Code","https://github.com/Amlenk/european-banking-churn-analytics"]]},
+ {title:"ChronosFail: deep survival analysis",kind:"Independent · 2025",big:"S(t)",bigl:"a full survival curve per engine, not one date",
+  problem:"Estimate how long a machine will keep running as a full probability curve, not a single date.",
+  approach:"DeepSurv (a neural Cox proportional-hazards model) in PyTorch via pycox, trained on 200 simulated engine-degradation histories with right-censoring, rolling sensor features and a Kaplan–Meier baseline.",
+  lesson:"Served as a FastAPI endpoint that returns survival curves. Discrimination is still modest on this small simulated set, so improving it is the next step. Try the idea in the slider below.",
+  stack:["PyTorch","DeepSurv","FastAPI","Docker"],
+  links:[["Code","https://github.com/Amlenk/chronosfail"],["Explainer","#survival"]]},
+ {title:"Procurement demand forecasting and contract RAG",kind:"Independent · 2025–2026",big:"P10–P90",bigl:"quantile forecasts to size safety stock",
+  problem:"Order the right amount of stock while honouring supplier contracts nobody has time to read.",
+  approach:"Encoder-decoder LSTM with attention, trained with pinball loss on 3 years of simulated daily demand; TF-IDF retrieval and rule-based extraction over supply contracts to pull discount tiers, SLAs and lead times; FastAPI simulating SAP S/4HANA OData purchase orders.",
+  lesson:"The planner recommends ordering slightly more when it unlocks a cheaper volume tier.",
+  stack:["PyTorch","LSTM","TF-IDF RAG","FastAPI","SAP S/4HANA sim"],
+  links:[["Code","https://github.com/Amlenk/sap-s4hana-procurement-orchestrator"]]},
+ {title:"Siege analytics coach",kind:"Independent · live on Vercel",big:"LLM",bigl:"coaching notes from live player stats",
+  problem:"Turn raw Rainbow Six Siege player statistics into specific, readable coaching advice for a team.",
+  approach:"Serverless FastAPI app on Vercel that pulls player data from the R6Data API, computes performance statistics and charts, and asks Gemini for coaching recommendations.",
+  lesson:"A side project that shows the same habits as the rest: an API, a deployed service and an LLM used for one clear job.",
+  stack:["Python","FastAPI","Vercel","Gemini","pandas"],
+  links:[["Live app","https://siege-analytics-coach.vercel.app"],["Code","https://github.com/Amlenk/siege-analytics-coach"]]}
+];
+const M=[
+ ["Neural demand forecast","LSTM load forecasting with Monte Carlo dropout uncertainty bands","https://github.com/Amlenk/neural-demand-forecast"],
+ ["Supply-chain optimisation","Demand forecasting and inventory optimisation on UCI Online Retail","https://github.com/Amlenk/supply-chain-optimization"],
+ ["Telco churn analysis","Random forest plus SQL cohort analysis and an executive report","https://github.com/Amlenk/telco-churn-analysis"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("projects").innerHTML=P.map(p=>`<article class="proj${p.lead?" lead":""}">
+<div><div class="kind">${esc(p.kind)}</div><h3 style="margin-top:6px">${esc(p.title)}</h3></div>
+<div class="result"><b>${esc(p.big)}</b><span>${esc(p.bigl)}</span></div>
+<dl><dt>Problem</dt><dd>${esc(p.problem)}</dd><dt>Approach</dt><dd>${esc(p.approach)}</dd><dt>Detail</dt><dd>${esc(p.lesson)}</dd></dl>
+<div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+<div class="plinks">${p.links.map((l,i)=>`<a class="btn${i===0?" solid":""}" href="${esc(l[1])}">${esc(l[0])}</a>`).join("")}</div>
+</article>`).join("");
+document.getElementById("more").innerHTML=M.map(m=>`<a href="${esc(m[2])}"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></a>`).join("");
+
+/* forecast chart: illustrative day at 10-minute steps */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const N=144,cap=30,act=[];
+for(let i=0;i<N;i++){const h=i/6;let v=16-9*Math.exp(-((h-8.6)**2)/1.6)+8*Math.exp(-((h-18)**2)/2.2)-3*Math.exp(-((h-13)**2)/3)+(rnd()-.5)*2.2;act.push(Math.max(0,Math.min(cap,v)))}
+const sm=act.map((v,i)=>{let s=0,c=0;for(let j=Math.max(0,i-2);j<=Math.min(N-1,i+2);j++){s+=act[j];c++}return s/c});
+const pers=act.map((v,i)=>i<6?act[0]:act[i-6]);
+const mod=sm.map((v,i)=>v+(rnd()-.5)*1.4);
+const svg=document.getElementById("fcs");
+const drawF=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const m={l:34,r:12,t:12,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const x=i=>m.l+i/(N-1)*iw,y=v=>m.t+ih-v/cap*ih;
+ const line=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+ const band=mod.map((v,i)=>"L"+x(i).toFixed(1)+" "+y(Math.min(cap,v+2.6)).toFixed(1)).join("").replace(/^L/,"M")+mod.map((v,i)=>[i,v]).reverse().map(([i,v])=>"L"+x(i).toFixed(1)+" "+y(Math.max(0,v-2.6)).toFixed(1)).join("")+"Z";
+ const hrs=W<520?[0,6,12,18,24]:[0,3,6,9,12,15,18,21,24];
+ let g="";
+ [0,10,20,30].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#04140d" stroke-opacity=".18"/><text x="${m.l-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`});
+ hrs.forEach(h=>{const xx=m.l+h/24*iw;g+=`<text x="${xx}" y="${H-8}" text-anchor="${h===0?"start":h===24?"end":"middle"}">${String(h%24).padStart(2,"0")}:00</text>`});
+ g+=`<path d="${band}" fill="#ffffff" fill-opacity=".28"/>`;
+ g+=`<path d="${line(pers)}" fill="none" stroke="#ffd6e0" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+ g+=`<path d="${line(act)}" fill="none" stroke="#04140d" stroke-width="2"/>`;
+ g+=`<path class="mline" d="${line(mod)}" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>`;
+ const pk=act.indexOf(Math.min(...act.slice(40,70)));
+ if(W>=520){const px=x(pk),py=y(act[pk]);g+=`<line x1="${px}" y1="${py+6}" x2="${px+40}" y2="${py+40}" stroke="#04140d"/><text x="${px+46}" y="${py+46}">Morning commuters empty the dock</text>`}
+ svg.innerHTML=g;
+ const ml=svg.querySelector(".mline");if(ml&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!svg.dataset.done){const L=ml.getTotalLength();ml.style.strokeDasharray=L;ml.style.strokeDashoffset=L;ml.getBoundingClientRect();ml.style.transition="stroke-dashoffset 1.6s ease-out";ml.style.strokeDashoffset=0;svg.dataset.done=1}
+};
+const roF=new ResizeObserver(drawF);roF.observe(svg);
+
+/* survival toy: Weibull baseline, Cox shift S(t|x)=S0(t)^exp(b*x) */
+const lam=220,k=2.2,beta=.75,T=400;
+const S0=t=>Math.exp(-((t/lam)**k));
+const Sx=(t,r)=>S0(t)**Math.exp(beta*r);
+const med=r=>lam*Math.pow(Math.log(2)/Math.exp(beta*r),1/k);
+const sv=document.getElementById("svs"),risk=document.getElementById("risk");
+const drawS=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;const r=+risk.value;
+ document.getElementById("riskv").textContent=(r>0?"+":"")+r.toFixed(1);
+ document.getElementById("med").textContent=Math.round(med(r))+" cycles";
+ document.getElementById("p150").textContent=Math.round(Sx(150,r)*100)+"%";
+ const m={l:46,r:16,t:18,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const x=t=>m.l+t/T*iw,y=p=>m.t+ih-p*ih;
+ const pts=f=>Array.from({length:101},(_,i)=>{const t=i/100*T;return (i?"L":"M")+x(t).toFixed(1)+" "+y(f(t)).toFixed(1)}).join("");
+ const ink=getComputedStyle(sv).color;
+ let g="";
+ [0,.25,.5,.75,1].forEach(p=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(p)}" y2="${y(p)}" stroke="currentColor" stroke-opacity=".15"/><text x="${m.l-8}" y="${y(p)+5}" text-anchor="end">${Math.round(p*100)}%</text>`});
+ (W<520?[0,200,400]:[0,100,200,300,400]).forEach(t=>{g+=`<text x="${x(t)}" y="${H-14}" text-anchor="middle">${t}</text>`});
+ g+=`<text x="${W-m.r}" y="${H-14+0}" text-anchor="end" opacity="0"> </text>`;
+ g+=`<line x1="${x(150)}" x2="${x(150)}" y1="${m.t}" y2="${m.t+ih}" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".5"/>`;
+ g+=`<path d="${pts(S0)}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2.5"/>`;
+ g+=`<path d="${pts(t=>Sx(t,r))}" fill="none" stroke="var(--em)" stroke-width="4"/>`;
+ g+=`<circle cx="${x(150)}" cy="${y(Sx(150,r))}" r="6" fill="var(--em)" stroke="var(--card)" stroke-width="2"/>`;
+ const lx=Math.min(med(0),T*.8);g+=`<text x="${x(lx)+8}" y="${y(S0(lx))-10}">Average machine</text>`;
+ const tm=Math.min(med(r),T*.85);g+=`<text x="${x(tm)+10}" y="${y(Sx(tm,r))+22}" style="font-weight:700">This machine</text>`;
+ g+=`<text x="${m.l}" y="${m.t-4}" style="font-size:13px">Chance still running</text>`;
+ g+=`<text x="${x(150)+6}" y="${m.t+14}" style="font-size:13px">150 cycles</text>`;
+ sv.style.color=ink;sv.innerHTML=g};
+risk.addEventListener("input",drawS);
+const roS=new ResizeObserver(drawS);roS.observe(sv);
+}
+</script>
+</body>
+</html>
