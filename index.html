@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Lenka Portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a data scientist, with a forecast chart in the opening screen, project case studies with measured results, an interactive survival-curve explainer and a step-by-step evaluation method. It reads like a clean product label in white, emerald and pale pink blocks. Also called a developer portfolio, personal homepage or CV site.">
 <meta name="description" content="Aman Lenka, data scientist in Gurgaon, India. End-to-end machine learning: forecasting, survival analysis, clinical risk models and RAG, built and evaluated honestly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,7 +147,7 @@ p{margin:0}
   <div class="wrap">
     <div class="sechead">
       <h2>Selected work</h2>
-      <p>Each project has a stated problem, a measured result and code you can read. Four of them are running live right now.</p>
+      <p>Each project has a stated problem, a measured result and code you can read. Several of them are running live right now.</p>
     </div>
     <div class="projects" id="projects"></div>
     <div class="more" id="more"></div>
@@ -319,14 +318,15 @@ const P=[
   lesson:"The planner recommends ordering slightly more when it unlocks a cheaper volume tier.",
   stack:["PyTorch","LSTM","TF-IDF RAG","FastAPI","SAP S/4HANA sim"],
   links:[["Code","https://github.com/Amlenk/sap-s4hana-procurement-orchestrator"]]},
- {title:"Siege analytics coach",kind:"Independent · live on Vercel",big:"LLM",bigl:"coaching notes from live player stats",
-  problem:"Turn raw Rainbow Six Siege player statistics into specific, readable coaching advice for a team.",
-  approach:"Serverless FastAPI app on Vercel that pulls player data from the R6Data API, computes performance statistics and charts, and asks Gemini for coaching recommendations.",
-  lesson:"A side project that shows the same habits as the rest: an API, a deployed service and an LLM used for one clear job.",
-  stack:["Python","FastAPI","Vercel","Gemini","pandas"],
-  links:[["Live app","https://siege-analytics-coach.vercel.app"],["Code","https://github.com/Amlenk/siege-analytics-coach"]]}
+ {title:"Nassau Candy: factory reallocation and shipping",kind:"Unified Mentor internship · 2026",big:"−51%",bigl:"shipping distance across 14 recommended moves",
+  problem:"Decide which products a US candy distributor should make at which of its 5 factories, without hurting delivery speed or profit.",
+  approach:"Gradient-boosting lead-time model (out-of-fold R² 0.64, grouped CV by order) feeds a counterfactual simulator that tries every product × region slice at every factory, then ranks moves on a Speed vs. Profit slider with risk flags.",
+  lesson:"The data showed ship mode drives lead time, not distance, so the tool reports near-zero speed gains honestly and makes the case on freight cost instead.",
+  stack:["scikit-learn","K-Means","pandas","Streamlit","pytest"],
+  links:[["Code","https://github.com/Amlenk/nassau-candy-optimization"]]}
 ];
 const M=[
+ ["Siege analytics coach","Live serverless FastAPI app on Vercel with Gemini coaching notes","https://siege-analytics-coach.vercel.app"],
  ["Neural demand forecast","LSTM load forecasting with Monte Carlo dropout uncertainty bands","https://github.com/Amlenk/neural-demand-forecast"],
  ["Supply-chain optimisation","Demand forecasting and inventory optimisation on UCI Online Retail","https://github.com/Amlenk/supply-chain-optimization"],
  ["Telco churn analysis","Random forest plus SQL cohort analysis and an executive report","https://github.com/Amlenk/telco-churn-analysis"]
