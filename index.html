@@ -147,7 +147,7 @@ p{margin:0}
   <div class="wrap">
     <div class="sechead">
       <h2>Selected work</h2>
-      <p>Each project has a stated problem, a measured result and code you can read. Several of them are running live right now.</p>
+      <p>Each project has a stated problem, a measured result and code you can read. Four of them are running live right now.</p>
     </div>
     <div class="projects" id="projects"></div>
     <div class="more" id="more"></div>
@@ -318,12 +318,12 @@ const P=[
   lesson:"The planner recommends ordering slightly more when it unlocks a cheaper volume tier.",
   stack:["PyTorch","LSTM","TF-IDF RAG","FastAPI","SAP S/4HANA sim"],
   links:[["Code","https://github.com/Amlenk/sap-s4hana-procurement-orchestrator"]]},
- {title:"Nassau Candy: factory reallocation and shipping",kind:"Unified Mentor internship · 2026",big:"−51%",bigl:"shipping distance across 14 recommended moves",
+ {title:"Nassau Candy: factory reallocation and shipping",kind:"Unified Mentor internship · 2026 · live",big:"−51%",bigl:"shipping distance across 14 recommended moves",
   problem:"Decide which products a US candy distributor should make at which of its 5 factories, without hurting delivery speed or profit.",
   approach:"Gradient-boosting lead-time model (out-of-fold R² 0.64, grouped CV by order) feeds a counterfactual simulator that tries every product × region slice at every factory, then ranks moves on a Speed vs. Profit slider with risk flags.",
   lesson:"The data showed ship mode drives lead time, not distance, so the tool reports near-zero speed gains honestly and makes the case on freight cost instead.",
   stack:["scikit-learn","K-Means","pandas","Streamlit","pytest"],
-  links:[["Code","https://github.com/Amlenk/nassau-candy-optimization"]]}
+  links:[["Live demo","https://candyoptimizationamlenk.streamlit.app/"],["Code","https://github.com/Amlenk/nassau-candy-optimization"]]}
 ];
 const M=[
  ["Siege analytics coach","Live serverless FastAPI app on Vercel with Gemini coaching notes","https://siege-analytics-coach.vercel.app"],
