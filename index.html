@@ -51,7 +51,7 @@ p{margin:0}
     <nav class="links" aria-label="Sections">
       <a href="#work">Work</a><a href="#method">Method</a><a href="#survival">Explainer</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
-    <a class="btn solid" href="https://amlenk.github.io/resume/?v=20261211b">Resume</a>
+    <a class="btn solid" href="https://amlenk.github.io/resume/?v=20261224">Resume</a>
   </div>
 </header>
 
@@ -235,7 +235,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--em);margin:6px 0 0}
     <div class="copy">
       <h2>About</h2>
       <p>I started in electronics engineering at VIT, where my first real project was a low-cost vein-visualisation device that took 2nd place among 200+ proposals and won a ₹1,00,000 research grant. That pulled me from hardware toward data.</p>
-      <p>My master's in mechatronics at Melbourne ended early for family reasons. I spent the next year rebuilding my skills, then completed an MSc in Data Analytics in Dublin. I'm now a Data Science Intern at Unified Mentor, looking for my first full-time role.</p>
+      <p>My master's in mechatronics at Melbourne ended early for family reasons. After a career break for family commitments and self-study, I completed an MSc in Data Analytics in Dublin. I'm now a Data Science Intern at Unified Mentor, looking for my first full-time role.</p>
       <div class="skills">
         <div><b>Modelling</b><span>LightGBM, scikit-learn, PyTorch, Keras, DeepSurv, PyMC</span></div>
         <div><b>Statistics</b><span>Regression, hypothesis testing, Bayesian inference, SHAP, calibration</span></div>
@@ -247,7 +247,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--em);margin:6px 0 0}
     <ol class="tl">
       <li><span class="yr">Dec 2026 –</span><span>Data Science Intern, Unified Mentor<small>Churn modelling for retail banking; shipping optimisation for a US distributor</small></span></li>
       <li><span class="yr">2024 – 2025</span><span>MSc Data Analytics, National College of Ireland<small>Thesis: 30-day hospital readmission risk with Keras, Optuna and SHAP</small></span></li>
-      <li><span class="yr">2022 – 2023</span><span>Upskilling year<small>Statistics, Python and ML foundations ahead of the MSc</small></span></li>
+      <li><span class="yr">2022 – 2024</span><span>Career break<small>Family commitments, then self-study in statistics, Python and ML ahead of the MSc</small></span></li>
       <li><span class="yr">2020 – 2022</span><span>M.Eng Mechatronics, University of Melbourne<small>Discontinued due to family circumstances</small></span></li>
       <li><span class="yr">2018 – 2019</span><span>Lead Project Researcher, VIT-TBI<small>VeinXplore: Raspberry Pi and near-infrared imaging, validated at Aravind Eye Hospital</small></span></li>
       <li><span class="yr">2018</span><span>Research and data internships<small>Alfaleus Technology (corneal imaging) and Bharti Airtel (network telemetry)</small></span></li>
@@ -279,7 +279,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="mailto:amanlenka97@gmail.com">Email <span>amanlenka97@gmail.com</span></a>
       <a href="https://www.linkedin.com/in/amanlenka/">LinkedIn <span>in/amanlenka</span></a>
       <a href="https://github.com/Amlenk">GitHub <span>Amlenk</span></a>
-      <a href="https://amlenk.github.io/resume/?v=20261211b">Resume <span>View or download</span></a>
+      <a href="https://amlenk.github.io/resume/?v=20261224">Resume <span>View or download</span></a>
     </div>
   </div>
 </section>
@@ -290,7 +290,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const P=[
  {lead:1,title:"Dublin Bikes: live forecasting service",kind:"Independent · 2026 · in production",big:"−22.5%",bigl:"MAE vs persistence (1.62 vs 2.08)",
   problem:"Predict how many bikes a Dublin station will have in one hour, live, without anyone babysitting the pipeline.",
-  approach:"Gradient-boosting model forecasting one station (Mount Street Lower) from 10-minute snapshots; Dockerised FastAPI on Render; GitHub Actions ingests all 114 stations every 30 minutes into Neon Postgres, plus a 1.88M-row historical backfill. 34 tests run in CI.",
+  approach:"Gradient-boosting model forecasting one station (Mount Street Lower) from 10-minute snapshots; Dockerised FastAPI on Render; GitHub Actions ingests all 114 stations every 30 minutes into Neon Postgres, plus a 1.88M-row historical backfill. 39 tests run in CI.",
   lesson:"GitHub's own cron left two-hour gaps, so I moved the trigger to an external pinger and documented why.",
   stack:["Python","scikit-learn","FastAPI","Docker","PostgreSQL","GitHub Actions","pytest"],
   links:[["Live demo","https://dublin-bikes-forecast.onrender.com"],["Code","https://github.com/Amlenk/dublin-bikes-forecast"]]},
@@ -308,13 +308,13 @@ const P=[
   links:[["Live demo","https://european-banking-churn-analytics-4cqckjnpxsxjgsoedfumfp.streamlit.app/"],["Code","https://github.com/Amlenk/european-banking-churn-analytics"]]},
  {title:"ChronosFail: deep survival analysis",kind:"Independent · 2025",big:"S(t)",bigl:"a full survival curve per engine, not one date",
   problem:"Estimate how long a machine will keep running as a full probability curve, not a single date.",
-  approach:"DeepSurv (a neural Cox proportional-hazards model) in PyTorch via pycox, trained on 200 simulated engine-degradation histories with right-censoring, rolling sensor features and a Kaplan–Meier baseline.",
-  lesson:"Served as a FastAPI endpoint that returns survival curves. Discrimination is still modest on this small simulated set, so improving it is the next step. Try the idea in the slider below.",
-  stack:["PyTorch","DeepSurv","FastAPI","Docker"],
+  approach:"DeepSurv (a neural Cox proportional-hazards model) in PyTorch with a hand-written Cox loss, trained on 200 simulated engine-degradation histories with right-censoring, rolling sensor features and a Kaplan–Meier baseline.",
+  lesson:"Served as a FastAPI endpoint that returns survival probabilities. Discrimination is still modest on this small simulated set, so improving it is the next step. Try the idea in the slider below.",
+  stack:["PyTorch","DeepSurv","FastAPI"],
   links:[["Code","https://github.com/Amlenk/chronosfail"],["Explainer","#survival"]]},
  {title:"Procurement demand forecasting and contract RAG",kind:"Independent · 2025–2026",big:"P10–P90",bigl:"quantile forecasts to size safety stock",
   problem:"Order the right amount of stock while honouring supplier contracts nobody has time to read.",
-  approach:"Encoder-decoder LSTM with attention, trained with pinball loss on 3 years of simulated daily demand; TF-IDF retrieval and rule-based extraction over supply contracts to pull discount tiers, SLAs and lead times; FastAPI simulating SAP S/4HANA OData purchase orders.",
+  approach:"Encoder-decoder LSTM with attention, trained with pinball loss on 3 years of simulated daily demand; TF-IDF retrieval and rule-based extraction over supply contracts to pull lead times, base prices and delay penalties; FastAPI simulating SAP S/4HANA OData purchase orders.",
   lesson:"The planner recommends ordering slightly more when it unlocks a cheaper volume tier.",
   stack:["PyTorch","LSTM","TF-IDF RAG","FastAPI","SAP S/4HANA sim"],
   links:[["Code","https://github.com/Amlenk/sap-s4hana-procurement-orchestrator"]]},
@@ -326,7 +326,6 @@ const P=[
   links:[["Live demo","https://candyoptimizationamlenk.streamlit.app/"],["Code","https://github.com/Amlenk/nassau-candy-optimization"]]}
 ];
 const M=[
- ["Siege analytics coach","Live serverless FastAPI app on Vercel with Gemini coaching notes","https://siege-analytics-coach.vercel.app"],
  ["Neural demand forecast","LSTM load forecasting with Monte Carlo dropout uncertainty bands","https://github.com/Amlenk/neural-demand-forecast"],
  ["Supply-chain optimisation","Demand forecasting and inventory optimisation on UCI Online Retail","https://github.com/Amlenk/supply-chain-optimization"],
  ["Telco churn analysis","Random forest plus SQL cohort analysis and an executive report","https://github.com/Amlenk/telco-churn-analysis"]
